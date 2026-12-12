@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <title>Testando Pico CSS</title>
+  </head>
+  <body>
+    <header>
+        <nav>
+            <ul>
+                <li><strong>RQL Frases</strong></li>
+            </ul>
+            <ul>
+                <li><a href="#inicio" class="contrast">Início</a></li>
+                <li><a href="#frases" class="contrast">Frases</a></li>
+                <li><a href="#formulario" class="contrast">Envie-me sua frase</a></li>
+            </ul>
+            </nav>
+    </header>
+
+    <main class="container-fluid" id="inicio">
+        <h1>Um site para testar Pico CSS - e para marcar o mundo com frases históricas</h1>
+        <mark>Divs organizadas com grid</mark> <br>
+        <small>Citações irganizadas com 'blockquote' e 'footer'+'cite'</small>
+        <div class="grid" id="frases">
+            <div>
+                <blockquote>Ainda não se levantaram as barreiras que digam ao gênio: "Daqui não passarás!"</blockquote>
+                <footer><cite>— Ludwig van Beethoven</cite></footer>
+            </div>
+            <div>
+                <blockquote>A música é uma revelação superior a toda sabedoria e filosofia.</blockquote>
+                <footer><cite>— Ludwig van Beethoven</cite></footer>
+            </div>
+            <div>
+                <blockquote>O gênio é composto por 2% de talento e de 98% de perseverante aplicação.</blockquote>
+                <footer><cite>— Ludwig van Beethoven</cite></footer>
+            </div>
+        </div>
+
+        <form id="formulario">
+            <h2>Um pequeno formulário para deixar uma frase sua marcada na história</h2>
+            <label>
+                Primeiro nome
+                <input
+                name="nome"
+                placeholder="Digite seu primeiro nome"
+                autocomplete="given-name"
+                />
+            </label>
+
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Digite seu email"
+                autocomplete="email"
+            />
+
+            <label>Sua frase</label>
+            <fieldset role="group">
+                
+                <input
+                type="text"
+                name="text"
+                placeholder="Deixe uma frase"
+                />
+                <button id="open-modal" type="submit">Marcar a história</button>
+            </fieldset>
+
+            <fieldset>
+                <label>
+                    <input name="resposta" type="checkbox" role="switch" aria-invalid="false" />
+                    Desejo receber resposta
+                </label>
+            </fieldset>
+        </form>
+
+        <dialog id="modal-aberto">
+            <article>
+                <header>
+                    <button aria-label="Close" rel="prev" id="close-modal"></button>
+                    <p>
+                        <strong>Obrigada por enviar sua frase!</strong>
+                    </p>
+                </header>
+                <p>
+                    Estou ansiosa por marcar minha história com sua frase. <br>
+                    Feche esta caixa de diálogo e continue lendo outras frases de personagens históricos.
+                </p>
+
+                <footer>
+                    <button class="secondary" id="cancel-modal">Voltar à página</button>
+                </footer>
+            </article>
+        </dialog>
+    </main>
+
+    <footer>...</footer>
+
+    <script>
+        const closeBtn = document.getElementById('close-modal');
+        const cancelBtn = document.getElementById('cancel-modal');
+        const modal = document.getElementById('modal-aberto');
+        const form = document.querySelector('form');
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            modal.showModal();
+        });
+
+        cancelBtn.addEventListener('click', () => {
+            modal.close();
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.close();
+        });
+    </script>
+  </body>
+</html>
